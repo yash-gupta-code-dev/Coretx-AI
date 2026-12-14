@@ -1,0 +1,13 @@
+fastapi[standard]
+pydantic
+pydantic-settings
+pymongo
+PyJWT
+pwdlib[argon2]
+python-multipart
+pypdf
+openai
+pytest
+pytest-asyncio
+httpx
+ruff
