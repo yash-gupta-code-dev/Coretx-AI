@@ -1,11 +1,8 @@
-
 from pymongo import AsyncMongoClient
-
 from app.core.config import settings
 
 
 class Database:
-
     client: AsyncMongoClient | None = None
     db = None
 
@@ -20,6 +17,16 @@ class Database:
 
         cls.db = cls.client[settings.MONGODB_DATABASE]
 
+        # Create users collection if it doesn't exist
+        if "users" not in await cls.db.list_collection_names():
+            await cls.db.create_collection("users")
+
+        # Create unique index on email
+        await cls.db.users.create_index("email", unique=True)
+
+
+        
+
         print("MongoDB connected successfully!")
 
     @classmethod
@@ -28,5 +35,4 @@ class Database:
             await cls.client.close()
             cls.client = None
             cls.db = None
-
             print("MongoDB connection closed!")
